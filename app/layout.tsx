@@ -1,32 +1,22 @@
-import type { Metadata, Viewport } from 'next'
-import { Playfair_Display } from 'next/font/google'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Playfair_Display } from "next/font/google"
+import { SITE_URL, buildMetadata } from "@/lib/seo"
+import "./globals.css"
 
 const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-playfair",
+  display: "swap",
 })
 
 export const metadata: Metadata = {
-  title: 'Aguas Verdes: Charco de los Peñascos | Fuerteventura',
-  description:
-    'Descubre las piscinas naturales de Aguas Verdes en Fuerteventura. Charco de los Peñascos - el secreto mejor guardado de la isla, donde el océano Atlántico se encuentra con la roca volcánica.',
-  keywords:
-    'Aguas Verdes, Fuerteventura, piscinas naturales, Charco de los Peñascos, Canarias, turismo, playas',
-  authors: [{ name: 'My Fuerta Ltd.' }],
-  openGraph: {
-    title: 'Aguas Verdes: Charco de los Peñascos | Fuerteventura',
-    description:
-      'El secreto mejor guardado de Fuerteventura - piscinas naturales volcánicas',
-    type: 'website',
-    locale: 'es_ES',
-  },
+  metadataBase: new URL(SITE_URL),
+  ...buildMetadata("es"),
 }
 
 export const viewport: Viewport = {
-  themeColor: '#1a1a2e',
-  width: 'device-width',
+  themeColor: "#1a1a2e",
+  width: "device-width",
   initialScale: 1,
 }
 

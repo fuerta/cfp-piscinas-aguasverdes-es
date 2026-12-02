@@ -1,3 +1,4 @@
+import { Car, Navigation } from "lucide-react"
 import type { Translation } from "@/lib/translations"
 
 interface MapSectionProps {
@@ -6,16 +7,43 @@ interface MapSectionProps {
 
 export function MapSection({ t }: MapSectionProps) {
   return (
-    <section className="py-24 lg:py-32 px-6 lg:px-8">
+    <section
+      id="access"
+      className="scroll-mt-20 py-24 lg:py-32 px-6 lg:px-8 bg-secondary/30"
+    >
       <div className="max-w-6xl mx-auto">
         {/* Section Title */}
-        <div className="text-center mb-12 lg:mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mb-6 text-foreground">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-accent mb-4">
+            {t.eyebrow}
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mb-6 text-foreground text-balance">
             {t.title}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg leading-relaxed">
             {t.subtitle}
           </p>
+        </div>
+
+        {/* Step-by-Step Route */}
+        <div className="mb-14">
+          <div className="flex items-center gap-3 mb-6">
+            <Navigation className="w-5 h-5 text-accent shrink-0" strokeWidth={1.5} />
+            <h3 className="font-serif text-2xl text-foreground">{t.stepsTitle}</h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {t.steps.map((step) => (
+              <div
+                key={step.title}
+                className="p-6 rounded-xl bg-card/80 border border-border/50 space-y-3"
+              >
+                <h4 className="font-serif text-lg text-foreground">{step.title}</h4>
+                <p className="text-sm sm:text-base text-secondary-foreground/80 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Google Maps Embed */}
@@ -33,24 +61,48 @@ export function MapSection({ t }: MapSectionProps) {
         </div>
 
         {/* Location Details */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center p-6 rounded-xl bg-card/60 border border-border/40">
           <div>
-            <p className="text-muted-foreground text-sm uppercase tracking-wider mb-1">
+            <dt className="text-muted-foreground text-xs uppercase tracking-wider mb-1">
               {t.municipality}
-            </p>
-            <p className="text-foreground font-medium">{t.municipalityValue}</p>
+            </dt>
+            <dd className="text-foreground font-medium">{t.municipalityValue}</dd>
           </div>
           <div>
-            <p className="text-muted-foreground text-sm uppercase tracking-wider mb-1">
-              {t.fromAirport}
-            </p>
-            <p className="text-foreground font-medium">{t.fromAirportValue}</p>
+            <dt className="text-muted-foreground text-xs uppercase tracking-wider mb-1">
+              {t.coordinates}
+            </dt>
+            <dd className="text-foreground font-medium">{t.coordinatesValue}</dd>
           </div>
           <div>
-            <p className="text-muted-foreground text-sm uppercase tracking-wider mb-1">
+            <dt className="text-muted-foreground text-xs uppercase tracking-wider mb-1">
               {t.roadType}
-            </p>
-            <p className="text-foreground font-medium">{t.roadTypeValue}</p>
+            </dt>
+            <dd className="text-foreground font-medium">{t.roadTypeValue}</dd>
+          </div>
+        </dl>
+
+        {/* Driving Distances */}
+        <div className="mt-14">
+          <div className="flex items-center gap-3 mb-6">
+            <Car className="w-5 h-5 text-accent shrink-0" strokeWidth={1.5} />
+            <h3 className="font-serif text-2xl text-foreground">
+              {t.distancesTitle}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {t.distances.map((item) => (
+              <div
+                key={item.from}
+                className="p-4 rounded-xl bg-card/70 border border-border/40"
+              >
+                <p className="text-sm font-medium text-foreground mb-1">
+                  {item.from}
+                </p>
+                <p className="text-accent font-medium text-sm mb-1">{item.time}</p>
+                <p className="text-xs text-muted-foreground">{item.route}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

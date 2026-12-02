@@ -1,5 +1,47 @@
 export type Locale = "es" | "en" | "de" | "pl"
 
+export interface Translation {
+  header: {
+    logo: string
+  }
+  hero: {
+    title: string
+    subtitle: string
+    scroll: string
+    altImage: string
+  }
+  intro: {
+    title: string
+    p1: string
+    p2: string
+    p3: string
+    p4: string
+  }
+  info: {
+    title: string
+    subtitle: string
+    cards: readonly {
+      title: string
+      description: string
+      warning: string
+    }[]
+  }
+  map: {
+    title: string
+    subtitle: string
+    municipality: string
+    municipalityValue: string
+    fromAirport: string
+    fromAirportValue: string
+    roadType: string
+    roadTypeValue: string
+  }
+  footer: {
+    disclaimer: string
+    copyright: string
+  }
+}
+
 export const translations = {
   es: {
     header: {
@@ -8,7 +50,7 @@ export const translations = {
     hero: {
       title: "Aguas Verdes: Charco de los Peñascos",
       subtitle: "El secreto mejor guardado de Fuerteventura",
-      scroll: "Scroll to explore",
+      scroll: "Desliza para explorar",
       altImage: "Piscinas naturales de Aguas Verdes en Fuerteventura",
     },
     intro: {
@@ -42,8 +84,6 @@ export const translations = {
     map: {
       title: "Cómo llegar",
       subtitle: "Las piscinas naturales se encuentran en la costa oeste de Fuerteventura, accesibles desde el municipio de Betancuria",
-      placeholder: "Google Maps Placeholder",
-      coordinates: "Coordenadas: 28.3847° N, 14.1089° W",
       municipality: "Municipio",
       municipalityValue: "Betancuria",
       fromAirport: "Desde Puerto del Rosario",
@@ -97,8 +137,6 @@ export const translations = {
     map: {
       title: "How to get there",
       subtitle: "The natural pools are located on the west coast of Fuerteventura, accessible from the municipality of Betancuria",
-      placeholder: "Google Maps Placeholder",
-      coordinates: "Coordinates: 28.3847° N, 14.1089° W",
       municipality: "Municipality",
       municipalityValue: "Betancuria",
       fromAirport: "From Puerto del Rosario",
@@ -152,8 +190,6 @@ export const translations = {
     map: {
       title: "Anfahrt",
       subtitle: "Die natürlichen Pools befinden sich an der Westküste von Fuerteventura, erreichbar von der Gemeinde Betancuria",
-      placeholder: "Google Maps Platzhalter",
-      coordinates: "Koordinaten: 28.3847° N, 14.1089° W",
       municipality: "Gemeinde",
       municipalityValue: "Betancuria",
       fromAirport: "Von Puerto del Rosario",
@@ -207,8 +243,6 @@ export const translations = {
     map: {
       title: "Jak dojechać",
       subtitle: "Naturalne baseny znajdują się na zachodnim wybrzeżu Fuerteventury, dostępne z gminy Betancuria",
-      placeholder: "Miejsce na Google Maps",
-      coordinates: "Współrzędne: 28.3847° N, 14.1089° W",
       municipality: "Gmina",
       municipalityValue: "Betancuria",
       fromAirport: "Z Puerto del Rosario",
@@ -221,6 +255,4 @@ export const translations = {
       copyright: "© 2026 My Fuerta Ltd. Wszelkie prawa zastrzeżone.",
     },
   },
-} as const
-
-export type Translation = typeof translations.es
+} satisfies Record<Locale, Translation>
